@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal-btn">&times;</span>
+
+            <div class="player-container" id="player-container">
+                <iframe id="video-iframe" src="" allowfullscreen></iframe>
+            </div>
+
+            <div class="movie-detail-body">
+                <div class="poster-side">
+                    <img id="detail-poster" class="detail-poster" src="" alt="Poster Phim">
+                </div>
+
+                <div class="detail-info">
+                    <h2 id="detail-title" class="detail-title">Tên Phim Tiếng Việt</h2>
+                    <div id="detail-origin-title" class="detail-origin-title">Tên Phim Gốc</div>
+
+                    <div id="detail-tags" class="detail-tags"></div>
+
+                    <div class="info-meta-grid">
+                        <div class="meta-item">
+                            <strong>Đạo diễn:</strong>
+                            <span id="info-director">Đang cập nhật</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Diễn viên:</strong>
+                            <span id="info-actors">Đang cập nhật</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Thể loại:</strong>
+                            <span id="info-categories">Đang cập nhật</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Quốc gia:</strong>
+                            <span id="info-country">Đang cập nhật</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Thời lượng:</strong>
+                            <span id="info-time">Đang cập nhật</span>
+                        </div>
+                    </div>
+
+                    <div class="content-heading">Nội dung phim</div>
+                    <p id="detail-content" class="detail-content">Nội dung tóm tắt phim...</p>
+                </div>
+            </div>
+
+            <div class="episode-section">
+                <h3>Danh Sách Tập Phim</h3>
+                <div id="servers-wrapper">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
