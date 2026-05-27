@@ -15,9 +15,9 @@
     "electron": "^x.x.x",
     "electron-builder": "^x.x.x"
   },
-  "build": {
-    "appId": "com.flmovie.app",
-    "productName": "FLMOVIE",
+   "build": {
+    "appId": "com.flmovie.mainapp",
+    "productName": "FLMOVIE Official",
     "copyright": "Copyright © 2026 Phuong Le",
     "directories": {
       "output": "dist"
