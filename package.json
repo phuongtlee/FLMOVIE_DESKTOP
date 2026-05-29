@@ -1,6 +1,6 @@
 {
   "name": "flmovie",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "FLMOVIE - Xem Phim Online Miễn Phí",
   "main": "main.js",
   "scripts": {
@@ -16,8 +16,8 @@
     "electron-builder": "^x.x.x"
   },
   "build": {
-    "appId": "com.flmovie.app",
-    "productName": "FLMOVIE",
+    "appId": "com.flmovie.mainapp",
+    "productName": "FLMOVIE Official",
     "copyright": "Copyright © 2026 Phuong Le",
     "directories": {
       "output": "dist"

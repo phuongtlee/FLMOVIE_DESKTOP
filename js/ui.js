@@ -1,6 +1,6 @@
 import { convertToWebpUrl } from "./constants.js";
 
-export function createMovieCard(movie, cdnDomain, onClick) {
+export function createMovieCard(movie, cdnDomain, onClick, onContinue) {
   const movieCard = document.createElement("div");
   movieCard.className = "movie-card";
   movieCard.dataset.slug = movie.slug;
@@ -13,6 +13,15 @@ export function createMovieCard(movie, cdnDomain, onClick) {
       ? `<div class="rating-badge">★ ${vote.toFixed(1)}</div>`
       : "";
 
+  const episodeLabel = movie.lastEpisodeName
+    ? `<div class="movie-subtitle">Tập đang xem: ${movie.lastEpisodeName}</div>`
+    : "";
+
+  const continueButton =
+    movie.lastEpisodeLink && typeof onContinue === "function"
+      ? `<button class="continue-btn">Xem tiếp</button>`
+      : "";
+
   movieCard.innerHTML = `
     <div class="poster-wrapper">
       <img class="movie-poster" src="${webpPosterUrl}" alt="${movie.name}" loading="lazy">
@@ -20,22 +29,44 @@ export function createMovieCard(movie, cdnDomain, onClick) {
     </div>
     <div class="movie-info">
       <h3 class="movie-title" title="${movie.name}">${movie.name}</h3>
+      ${episodeLabel}
       <div class="movie-meta">
         <span>${movie.year || ""}</span>
         <span style="max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
           ${movie.origin_name || ""}
         </span>
       </div>
+      ${continueButton}
     </div>
   `;
 
+  movieCard.classList.add("fade-in-up");
   movieCard.addEventListener("click", () => onClick(movie.slug));
+
+  if (movie.lastEpisodeLink && typeof onContinue === "function") {
+    const continueBtn = movieCard.querySelector(".continue-btn");
+    if (continueBtn) {
+      continueBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        onContinue(movie);
+      });
+    }
+  }
+
   return movieCard;
 }
 
-export function renderMovies(movies, cdnDomain, movieGrid, onClick) {
+export function renderMovies(
+  movies,
+  cdnDomain,
+  movieGrid,
+  onClick,
+  onContinue,
+) {
   movies.forEach((movie) => {
-    movieGrid.appendChild(createMovieCard(movie, cdnDomain, onClick));
+    movieGrid.appendChild(
+      createMovieCard(movie, cdnDomain, onClick, onContinue),
+    );
   });
 }
 
@@ -70,17 +101,24 @@ export function handleRealtimeUpdate(
   return newMoviesDetected[0]._id;
 }
 
-export function saveToHistory(movie) {
+export function saveToHistory(movie, episode = null) {
   let history = JSON.parse(localStorage.getItem("movie_history")) || [];
-  history = history.filter((item) => item.slug !== movie.slug);
-  history.unshift({
+  const existing = history.find((item) => item.slug === movie.slug);
+
+  const entry = {
     name: movie.name,
     slug: movie.slug,
     poster_url: movie.poster_url,
     year: movie.year,
     origin_name: movie.origin_name,
     tmdb: movie.tmdb,
-  });
+    lastEpisodeName: episode ? episode.name : existing?.lastEpisodeName || null,
+    lastEpisodeLink: episode ? episode.link : existing?.lastEpisodeLink || null,
+    lastWatchedAt: Date.now(),
+  };
+
+  history = history.filter((item) => item.slug !== movie.slug);
+  history.unshift(entry);
 
   if (history.length > 50) history.pop();
   localStorage.setItem("movie_history", JSON.stringify(history));
@@ -91,6 +129,7 @@ export function showHistoryGrid(
   globalCdnDomain,
   btnLoadMore,
   openMovieDetail,
+  continueWatching,
 ) {
   const history = JSON.parse(localStorage.getItem("movie_history")) || [];
   btnLoadMore.style.display = "none";
@@ -101,5 +140,11 @@ export function showHistoryGrid(
   }
 
   movieGrid.innerHTML = "";
-  renderMovies(history, globalCdnDomain, movieGrid, openMovieDetail);
+  renderMovies(
+    history,
+    globalCdnDomain,
+    movieGrid,
+    openMovieDetail,
+    continueWatching,
+  );
 }

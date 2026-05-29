@@ -20,11 +20,15 @@ const movieGrid = document.getElementById("movie-grid");
 const loadingText = document.getElementById("loading-text");
 const btnLoadMore = document.getElementById("btn-load-more");
 const movieModal = document.getElementById("movie-modal");
+const modalLoading = document.getElementById("modal-loading");
 const closeModalBtn = document.getElementById("close-modal-btn");
-const modalBackBtn = document.getElementById("modal-back-btn");
-const categoriesScroll = document.getElementById("categories-scroll");
+const modalBackBtn = document.getElementById("modal-back-btn") || closeModalBtn;
+const genreSelect = document.getElementById("genre-select");
+const pinGenreBtn = document.getElementById("pin-genre-btn");
+const favoriteGenreList = document.getElementById("favorite-genre-list");
 const historyBtn = document.getElementById("history-btn");
 const searchPopup = document.getElementById("search-popup");
+const resetFiltersBtn = document.getElementById("reset-filters-btn");
 const themeToggleBtn = document.getElementById("theme-toggle-btn");
 
 function getSearchInputValue() {
@@ -32,12 +36,109 @@ function getSearchInputValue() {
   return searchInput ? searchInput.value.trim() : "";
 }
 
-async function openMovieDetail(slug) {
+function getFavoriteGenres() {
+  try {
+    const stored = localStorage.getItem("favoriteGenres");
+    return stored ? JSON.parse(stored) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function setFavoriteGenres(genres) {
+  localStorage.setItem("favoriteGenres", JSON.stringify(genres));
+  renderFavoriteGenreChips();
+}
+
+function isGenreFavorited(slug) {
+  return getFavoriteGenres().includes(slug);
+}
+
+function updatePinGenreButton() {
+  if (!pinGenreBtn || !genreSelect) return;
+  const slug = genreSelect.value;
+  if (slug === "all") {
+    pinGenreBtn.disabled = true;
+    pinGenreBtn.classList.remove("active");
+    pinGenreBtn.textContent = "☆";
+    pinGenreBtn.title = "Chọn thể loại để ghim";
+    return;
+  }
+  pinGenreBtn.disabled = false;
+  const favorited = isGenreFavorited(slug);
+  pinGenreBtn.classList.toggle("active", favorited);
+  pinGenreBtn.textContent = favorited ? "★" : "☆";
+  pinGenreBtn.title = favorited ? "Bỏ ghim thể loại này" : "Ghim thể loại này";
+}
+
+function renderFavoriteGenreChips() {
+  if (!favoriteGenreList) return;
+  const favorites = getFavoriteGenres();
+  favoriteGenreList.innerHTML = "";
+
+  if (!favorites.length) {
+    favoriteGenreList.innerHTML = `<span class="favorite-empty">Chưa ghim thể loại</span>`;
+    return;
+  }
+
+  favorites.forEach((slug) => {
+    const genre = genresList.find((item) => item.slug === slug);
+    if (!genre) return;
+
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "favorite-genre-chip";
+    chip.textContent = genre.name;
+    chip.dataset.slug = slug;
+
+    chip.addEventListener("click", () => {
+      if (genreSelect) genreSelect.value = slug;
+      updatePinGenreButton();
+      if (historyBtn) historyBtn.classList.remove("active");
+      document.getElementById("search-input").value = "";
+      if (searchPopup) searchPopup.style.display = "none";
+      currentPage = 1;
+      movieGrid.innerHTML = "";
+      loadMovies();
+    });
+
+    const remove = document.createElement("span");
+    remove.className = "favorite-genre-unpin";
+    remove.title = "Bỏ ghim";
+    remove.textContent = "×";
+    remove.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setFavoriteGenres(getFavoriteGenres().filter((item) => item !== slug));
+      if (genreSelect && genreSelect.value === slug) updatePinGenreButton();
+    });
+
+    chip.appendChild(remove);
+    favoriteGenreList.appendChild(chip);
+  });
+}
+
+function toggleGenreFavorite() {
+  if (!genreSelect) return;
+  const slug = genreSelect.value;
+  if (slug === "all") return;
+
+  const favorites = getFavoriteGenres();
+  const nextFavorites = favorites.includes(slug)
+    ? favorites.filter((item) => item !== slug)
+    : [...favorites, slug];
+
+  setFavoriteGenres(nextFavorites);
+  updatePinGenreButton();
+}
+
+async function openMovieDetail(slug, continueEpisode = null) {
   try {
     movieModal.style.display = "block";
+    movieModal.classList.add("active");
     document.body.style.overflow = "hidden";
     document.getElementById("player-container").style.display = "none";
     document.getElementById("video-iframe").src = "";
+    if (modalLoading) modalLoading.style.display = "flex";
 
     const data = await fetchMovieDetail(slug);
     if (!data.status) {
@@ -46,7 +147,7 @@ async function openMovieDetail(slug) {
 
     const movie = data.movie;
     const episodes = data.episodes;
-    saveToHistory(movie);
+    saveToHistory(movie, continueEpisode);
 
     document.getElementById("detail-poster").src = convertToWebpUrl(
       movie.poster_url,
@@ -104,6 +205,10 @@ async function openMovieDetail(slug) {
           btnEp.classList.add("active");
           document.getElementById("player-container").style.display = "block";
           document.getElementById("video-iframe").src = ep.link_embed;
+          saveToHistory(movie, {
+            name: ep.name,
+            link: ep.link_embed,
+          });
           movieModal.scrollTo({ top: 0, behavior: "smooth" });
         });
 
@@ -112,22 +217,55 @@ async function openMovieDetail(slug) {
 
       serversWrapper.appendChild(episodeList);
     });
+
+    if (continueEpisode && continueEpisode.link) {
+      document.getElementById("player-container").style.display = "block";
+      document.getElementById("video-iframe").src = continueEpisode.link;
+      const continueButton = Array.from(
+        document.querySelectorAll(".btn-episode"),
+      ).find((button) => button.textContent === continueEpisode.name);
+      if (continueButton) {
+        continueButton.classList.add("active");
+      }
+    }
   } catch (error) {
     console.error("Lỗi lấy chi tiết phim:", error);
     alert("Không thể tải thông tin bộ phim này!");
     closeModal();
+  } finally {
+    if (modalLoading) modalLoading.style.display = "none";
   }
 }
 
 function closeModal() {
-  movieModal.style.display = "none";
+  movieModal.classList.remove("active");
   document.body.style.overflow = "auto";
   document.getElementById("video-iframe").src = "";
 
+  setTimeout(() => {
+    if (!movieModal.classList.contains("active")) {
+      movieModal.style.display = "none";
+    }
+  }, 260);
+
   if (historyBtn && historyBtn.classList.contains("active")) {
     movieGrid.innerHTML = "";
-    showHistoryGrid(movieGrid, globalCdnDomain, btnLoadMore, openMovieDetail);
+    showHistoryGrid(
+      movieGrid,
+      globalCdnDomain,
+      btnLoadMore,
+      openMovieDetail,
+      continueWatching,
+    );
   }
+}
+
+function continueWatching(movie) {
+  if (!movie || !movie.slug) return;
+  openMovieDetail(movie.slug, {
+    name: movie.lastEpisodeName,
+    link: movie.lastEpisodeLink,
+  });
 }
 
 async function loadMovies(isRealtimeCheck = false) {
@@ -143,10 +281,7 @@ async function loadMovies(isRealtimeCheck = false) {
       btnLoadMore.style.display = "inline-block";
     }
 
-    const activeGenreBtn = categoriesScroll.querySelector(
-      ".category-item.active",
-    );
-    const currentGenre = activeGenreBtn ? activeGenreBtn.dataset.slug : "all";
+    const currentGenre = genreSelect ? genreSelect.value : "all";
     const countrySelect = document.getElementById("country-select");
     const currentCountry = countrySelect ? countrySelect.value : "all";
     const yearSelect = document.getElementById("year-select");
@@ -249,62 +384,83 @@ async function loadMovies(isRealtimeCheck = false) {
   }
 }
 
+function resetFilters() {
+  const countrySelect = document.getElementById("country-select");
+  const yearSelect = document.getElementById("year-select");
+  const searchInput = document.getElementById("search-input");
+
+  if (genreSelect) genreSelect.value = "all";
+  if (countrySelect) countrySelect.value = "all";
+  if (yearSelect) yearSelect.value = "all";
+  if (searchInput) searchInput.value = "";
+  if (searchPopup) searchPopup.style.display = "none";
+  if (historyBtn) historyBtn.classList.remove("active");
+  currentPage = 1;
+  movieGrid.innerHTML = "";
+  loadMovies();
+  updatePinGenreButton();
+}
+
 function initCategories() {
-  genresList.forEach((genre) => {
-    const btn = document.createElement("button");
-    btn.className = "category-item";
-    btn.textContent = genre.name;
-    btn.dataset.slug = genre.slug;
-    categoriesScroll.appendChild(btn);
-  });
+  if (genreSelect) {
+    genresList.forEach((genre) => {
+      const option = document.createElement("option");
+      option.value = genre.slug;
+      option.textContent = genre.name;
+      genreSelect.appendChild(option);
+    });
 
-  categoriesScroll.addEventListener("click", (e) => {
-    const btn = e.target.closest(".category-item");
-    if (!btn) return;
+    genreSelect.addEventListener("change", () => {
+      if (historyBtn) historyBtn.classList.remove("active");
+      if (searchPopup) searchPopup.style.display = "none";
+      currentPage = 1;
+      movieGrid.innerHTML = "";
+      loadMovies();
+      updatePinGenreButton();
+    });
 
-    if (historyBtn) historyBtn.classList.remove("active");
-    document
-      .querySelectorAll(".category-item")
-      .forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+    if (pinGenreBtn) {
+      pinGenreBtn.addEventListener("click", toggleGenreFavorite);
+    }
 
-    document.getElementById("search-input").value = "";
-    if (searchPopup) searchPopup.style.display = "none";
-
-    currentPage = 1;
-    movieGrid.innerHTML = "";
-    loadMovies();
-  });
+    renderFavoriteGenreChips();
+    updatePinGenreButton();
+  }
 
   if (historyBtn) {
     historyBtn.addEventListener("click", () => {
-      document
-        .querySelectorAll(".category-item")
-        .forEach((b) => b.classList.remove("active"));
+      const isActive = historyBtn.classList.contains("active");
       const countrySelect = document.getElementById("country-select");
       const yearSelect = document.getElementById("year-select");
+
+      if (genreSelect) genreSelect.value = "all";
       if (countrySelect) countrySelect.value = "all";
       if (yearSelect) yearSelect.value = "all";
       document.getElementById("search-input").value = "";
       if (searchPopup) searchPopup.style.display = "none";
 
+      if (isActive) {
+        historyBtn.classList.remove("active");
+        currentPage = 1;
+        movieGrid.innerHTML = "";
+        loadMovies();
+        return;
+      }
+
       historyBtn.classList.add("active");
       movieGrid.innerHTML = "";
-      showHistoryGrid(movieGrid, globalCdnDomain, btnLoadMore, openMovieDetail);
+      showHistoryGrid(
+        movieGrid,
+        globalCdnDomain,
+        btnLoadMore,
+        openMovieDetail,
+        continueWatching,
+      );
     });
   }
 
-  const btnPrev = document.getElementById("scroll-prev-btn");
-  const btnNext = document.getElementById("scroll-next-btn");
-  if (btnPrev && btnNext) {
-    btnNext.addEventListener(
-      "click",
-      () => (categoriesScroll.scrollLeft += 200),
-    );
-    btnPrev.addEventListener(
-      "click",
-      () => (categoriesScroll.scrollLeft -= 200),
-    );
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", resetFilters);
   }
 
   const countrySelect = document.getElementById("country-select");
@@ -383,40 +539,6 @@ function initCategories() {
     if (searchPopup && !e.target.closest(".search-box-wrapper")) {
       searchPopup.style.display = "none";
     }
-  });
-
-  categoriesScroll.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    categoriesScroll.scrollLeft += e.deltaY;
-  });
-
-  let isDown = false;
-  let startX;
-  let scrollLeft;
-
-  categoriesScroll.addEventListener("mousedown", (e) => {
-    isDown = true;
-    categoriesScroll.style.cursor = "grabbing";
-    startX = e.pageX - categoriesScroll.offsetLeft;
-    scrollLeft = categoriesScroll.scrollLeft;
-  });
-
-  categoriesScroll.addEventListener("mouseleave", () => {
-    isDown = false;
-    categoriesScroll.style.cursor = "pointer";
-  });
-
-  categoriesScroll.addEventListener("mouseup", () => {
-    isDown = false;
-    categoriesScroll.style.cursor = "pointer";
-  });
-
-  categoriesScroll.addEventListener("mousemove", (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - categoriesScroll.offsetLeft;
-    const walk = (x - startX) * 2;
-    categoriesScroll.scrollLeft = scrollLeft - walk;
   });
 }
 
