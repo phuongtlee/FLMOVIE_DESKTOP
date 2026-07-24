@@ -1,0 +1,44 @@
+{
+  "name": "flmovie",
+  "version": "1.0.3",
+  "description": "FLMOVIE - Xem Phim Online Miễn Phí",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "author": "Phuong Le",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^x.x.x",
+    "electron-builder": "^x.x.x"
+  },
+  "build": {
+    "appId": "com.flmovie.mainapp",
+    "productName": "FLMOVIE Official",
+    "copyright": "Copyright © 2026 Phuong Le",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FLMOVIE"
+    }
+  }
+}

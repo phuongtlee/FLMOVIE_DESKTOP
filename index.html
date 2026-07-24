@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLMOVIE - Xem Phim Online Miễn Phí</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- Nạp thư viện HLS.js ở trang cha cho Electron -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <style>
+        /* MẶC ĐỊNH LÀ NỀN TỐI (DARK MODE) */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #141414 !important;
+            /* Đặt mặc định là màu đen */
+            transition: background-color 0.3s ease;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+            background: transparent !important;
+            /* Ép iframe trong suốt để lộ màu nền body bên dưới */
+        }
+
+        /* KHI CHUYỂN SANG NỀN SÁNG (LIGHT MODE) */
+        body.light-mode {
+            background-color: #f9f9f9 !important;
+            /* Chuyển sang màu trắng */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Chỉ nhúng duy nhất home.html, cấp đủ quyền phát video/fullscreen -->
+    <iframe src="home.html" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+</body>
+
+</html>
