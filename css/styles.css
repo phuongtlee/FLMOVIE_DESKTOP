@@ -1,0 +1,1303 @@
+/* =========================================================
+   1. CẤU HÌNH HỆ THỐNG TOÀN CỤC & HEADER
+   ========================================================= */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #141414;
+  color: #ffffff;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Tự động xuống dòng khi thiếu không gian */
+  gap: 15px;
+  padding: 10px 4%;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #e50914; /* Đỏ thương hiệu */
+  margin: 0;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- TỐI ƯU CỤM BỘ LỌC TRÊN HEADER --- */
+.filters-header-group {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap; /* Tự động bẻ hàng linh hoạt */
+}
+
+/* =========================================================
+   2. BỘ LỌC QUỐC GIA, NĂM & NÚT CHỨC NĂNG
+   ========================================================= */
+.country-filter-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  padding: 6px 16px;
+  border-radius: 20px; /* Đồng bộ bo tròn viên thuốc với Thể loại */
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.country-filter-wrapper:hover {
+  border-color: #555555;
+  background-color: #222222;
+}
+
+.country-filter-wrapper label {
+  font-size: 0.85rem;
+  color: #808080;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-right: 8px;
+  letter-spacing: 0.5px;
+}
+
+.select-country {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  padding-right: 5px;
+  font-family: inherit;
+}
+
+.select-country option {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  padding: 10px;
+}
+
+/* ================= RATING FILTER STYLE ================= */
+.rating-filter-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  padding: 6px 16px;
+  border-radius: 20px; /* Đồng bộ bo tròn viên thuốc với Quốc gia và Thể loại */
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.rating-filter-wrapper:hover {
+  border-color: #555555;
+  background-color: #222222;
+}
+
+.rating-filter-wrapper label {
+  font-size: 0.85rem;
+  color: #808080;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-right: 8px;
+  letter-spacing: 0.5px;
+}
+
+.select-rating {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  padding-right: 5px;
+  font-family: inherit;
+}
+
+.select-rating option {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  padding: 10px;
+}
+
+/* --- BỔ SUNG ĐOẠN NÀY ĐỂ ĐỔI MÀU RATING THEO LIGHT MODE --- */
+body.light-mode .rating-filter-wrapper {
+  background-color: #f0f0f0; /* Hoặc đổi thành màu nền giống nút Country của bạn */
+  border-color: #cccccc;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .rating-filter-wrapper:hover {
+  background-color: #e8e8e8;
+}
+
+body.light-mode .rating-filter-wrapper label {
+  color: #666666;
+}
+
+body.light-mode .select-rating {
+  color: #1a1a1a; /* Đổi chữ từ trắng sang đen/xám đậm */
+}
+
+body.light-mode .select-rating option {
+  background-color: #ffffff; /* Menu xổ xuống nền trắng */
+  color: #1a1a1a; /* Chữ trong menu màu đen */
+}
+
+.favorite-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 4%;
+  margin-bottom: 18px;
+}
+
+.favorite-row-label {
+  color: #bbbbbb;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.genre-favorites-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 20px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  color: #bbbbbb;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.genre-favorites-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 20px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.btn-pin-genre {
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid #333333;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  /* =========================================================
+     THAY ĐỔI: Tăng kích thước icon ghim (Ngôi sao) to lên
+     ========================================================= */
+  font-size: 1.4rem; /* Tăng từ 1rem lên 1.4rem giúp ngôi sao to rõ ràng */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Nếu bên trong nút ghim của bạn dùng icon dạng SVG thay vì ký tự text */
+.btn-pin-genre svg {
+  width: 22px; /* Tăng bề ngang icon SVG */
+  height: 22px; /* Tăng bề dọc icon SVG */
+}
+
+.btn-pin-genre.active,
+.btn-pin-genre:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
+.favorite-genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 340px;
+}
+
+.favorite-genre-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-genre-chip:hover {
+  background-color: #333333;
+}
+
+.favorite-genre-unpin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; /* Tăng nhẹ kích thước vòng tròn bọc từ 18px lên 20px */
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+  line-height: 1;
+
+  /* =========================================================
+     THAY ĐỔI: Tăng kích thước icon hủy ghim (dấu x)
+     ========================================================= */
+  font-size: 1.05rem; /* Tăng từ 0.9rem lên 1.05rem để dễ bấm xóa hơn */
+}
+
+/* Nếu nút hủy ghim dùng icon dạng SVG */
+.favorite-genre-unpin svg {
+  width: 12px;
+  height: 12px;
+}
+
+.favorite-empty {
+  color: #888888;
+  font-size: 0.85rem;
+}
+/* --- CSS NÚT CHUYỂN ĐỔI THEME --- */
+.btn-theme-toggle {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #333333;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-theme-toggle:hover {
+  background-color: #252525;
+  border-color: #555555;
+  transform: scale(1.05);
+}
+
+/* --- CSS CHO NÚT LỊCH SỬ --- */
+.btn-history {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #333333;
+  padding: 0 16px;
+  height: 40px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-history:hover,
+.btn-history.active {
+  background-color: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
+/* =========================================================
+   NÚT ĐẶT LẠI (RESET) - MẶC ĐỊNH CHO NỀN TỐI (DARK MODE)
+   ========================================================= */
+.btn-reset {
+  background-color: #1a1a1a; /* Đổi sang nền tối để hợp với app */
+  color: #ffffff; /* Chữ trắng */
+  border: 1px solid #333333; /* Viền xám tối mờ */
+  padding: 0 16px;
+  height: 40px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex; /* Dùng inline-flex để không bị chiếm hết chiều ngang */
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Tạo khoảng cách nếu sau này bạn muốn thêm icon xoay vòng vào trước chữ */
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Hiệu ứng khi rê chuột vào ở nền tối: Đổi viền hoặc nền nhẹ sang màu đỏ làm điểm nhấn */
+.btn-reset:hover {
+  background-color: #252525;
+  border-color: #e50914; /* Điểm nhấn viền đỏ thương hiệu */
+  color: #e50914; /* Chữ đổi sang đỏ nhẹ */
+}
+
+/* =========================================================
+   ĐỒNG BỘ NÚT ĐẶT LẠI KHI CHUYỂN SANG NỀN SÁNG (LIGHT MODE)
+   ========================================================= */
+/* Bổ sung đoạn này vào cuối file CSS hoặc chung nhóm mục số 8 của bạn */
+body.light-mode .btn-reset {
+  background-color: #ffffff; /* Nền trắng xịn */
+  color: #1a1a1a; /* Chữ đen */
+  border-color: #e1e4e6; /* Viền sáng */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .btn-reset:hover {
+  background-color: #f0f2f5;
+  border-color: #e50914; /* Hover ở nền sáng vẫn giữ viền đỏ làm điểm nhấn */
+  color: #e50914;
+}
+/* =========================================================
+   3. THANH TRƯỢT NGANG THỂ LOẠI & MŨI TÊN ĐIỀU HƯỚNG
+   ========================================================= */
+.categories-container {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 25px;
+  padding: 0 4%;
+  box-sizing: border-box;
+  position: relative; /* Gốc tọa độ cho 2 nút mũi tên */
+  display: flex;
+  align-items: center;
+}
+
+.categories-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ẩn thanh cuộn mặc định */
+.categories-scroll::-webkit-scrollbar {
+  display: none;
+}
+.categories-scroll {
+  -ms-overflow-style: none; /* IE và Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Kiểu dáng nút thể loại viên thuốc */
+.category-item {
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid #333333;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.category-item:hover {
+  background-color: #333333;
+  border-color: #555555;
+  transform: translateY(-1px);
+}
+
+.category-item.active {
+  background-color: #e50914;
+  border-color: #e50914;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.4);
+}
+
+/* Giao diện 2 nút mũi tên mờ dần phủ rìa */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  border: none;
+  width: 40px;
+  height: 100%;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+  opacity: 0; /* Hiện khi hover vào container */
+}
+
+.categories-container:hover .scroll-btn {
+  opacity: 1;
+}
+
+.scroll-btn:hover {
+  color: #e50914;
+}
+
+.scroll-btn.prev {
+  left: 2%;
+  background: linear-gradient(to right, #141414 60%, transparent);
+}
+
+.scroll-btn.next {
+  right: 2%;
+  background: linear-gradient(to left, #141414 60%, transparent);
+}
+
+/* =========================================================
+   4. LƯỚI PHIM (MOVIE GRID)
+   ========================================================= */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(160px, 1fr)
+  ); /* Co giãn linh hoạt kích thước cột */
+  gap: 25px;
+  padding: 0 4%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.movie-card {
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeInUp 0.36s ease forwards;
+}
+
+.realtime-fade-in {
+  opacity: 0;
+  transform: translateY(-12px);
+  animation: dropIn 0.3s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.poster-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background-color: #2a2a2a;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rating-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(229, 9, 20, 0.9);
+  color: white;
+  padding: 3px 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.movie-info {
+  padding: 12px;
+}
+
+.movie-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin: 0 0 5px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-subtitle {
+  font-size: 0.78rem;
+  color: #f5c518;
+  margin: 4px 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.continue-btn {
+  background-color: #e50914;
+  border: none;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  margin-top: 8px;
+}
+
+.continue-btn:hover {
+  background-color: #ff1f3d;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(229, 9, 20, 0.2);
+}
+
+.movie-meta {
+  font-size: 0.8rem;
+  color: #aaa;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =========================================================
+   5. GIAO DIỆN XEM CHI TIẾT (MODAL POPUP)
+   ========================================================= */
+.modal {
+  display: none;
+  opacity: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.94);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  transition: opacity 0.26s ease;
+  pointer-events: none;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background-color: #181818;
+  margin: 30px auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    transform 0.26s ease,
+    opacity 0.26s ease;
+  position: relative;
+}
+
+.modal.active .modal-content {
+  opacity: 1;
+  transform: translateY(0);
+  padding: 30px;
+  width: 95%;
+  max-width: 950px;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 34px;
+  font-weight: bold;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.close-modal:hover {
+  color: #ffffff;
+}
+
+/* --- NÚT BACK (QUAY LẠI TRANG CHỦ) --- */
+.back-action-container {
+  display: flex;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #252525;
+}
+
+.modal-loading {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.82);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #ffffff;
+}
+
+.modal-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-loading .spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-back {
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid #333333;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+/* Container mặc định */
+.player-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  display: none;
+}
+
+.player-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Khi vào chế độ Fullscreen */
+.player-container.app-fullscreen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  aspect-ratio: unset !important;
+  z-index: 999999 !important;
+  background: #000 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.player-container.app-fullscreen iframe {
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+/* Khi không di chuột: Ẩn con trỏ và ngắt tương tác để Player tự ẩn thanh bar đỏ */
+.player-container.hide-controls {
+  cursor: none !important;
+}
+
+.player-container.hide-controls iframe {
+  pointer-events: none !important;
+}
+
+/* Bố cục cấu trúc thông tin phim */
+.movie-detail-body {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.poster-side {
+  flex-shrink: 0;
+}
+
+.detail-poster {
+  width: 210px;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.detail-info {
+  flex: 1;
+  min-width: 0; /* Ngăn chặn tràn text trong flex box */
+}
+
+.detail-title {
+  margin: 0 0 5px 0;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.detail-origin-title {
+  color: #aaaaaa;
+  font-style: italic;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+}
+
+.detail-tags {
+  margin-bottom: 20px;
+}
+
+.tag {
+  background-color: #333333;
+  color: #ffffff;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+.tag.accent {
+  background-color: #e50914;
+}
+
+/* Hộp danh sách meta dữ liệu (Diễn viên, Đạo diễn) */
+.info-meta-grid {
+  background-color: #222222;
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.95rem;
+  border-left: 4px solid #e50914;
+}
+
+.meta-item strong {
+  color: #e50914;
+  display: inline-block;
+  width: 110px;
+}
+
+.meta-item span {
+  color: #eeeeee;
+}
+
+.content-heading {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 25px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-content {
+  line-height: 1.6;
+  color: #cccccc;
+  font-size: 0.95rem;
+  margin-top: 0;
+  text-align: justify;
+}
+
+/* =========================================================
+   6. DANH SÁCH TẬP PHIM & PHÂN TRANG
+   ========================================================= */
+.episode-section {
+  border-top: 1px solid #333333;
+  padding-top: 25px;
+}
+
+.episode-section h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.server-title {
+  font-size: 1rem;
+  color: #e50914;
+  margin: 20px 0 10px 0;
+  font-weight: bold;
+}
+
+.episode-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn-episode {
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: 1px solid #444444;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-episode:hover {
+  background-color: #444444;
+  border-color: #ffffff;
+}
+
+.btn-episode.active {
+  background-color: #e50914;
+  border-color: #e50914;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+/* Nút Xem thêm trang */
+.load-more-container {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.btn-load-more {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #555;
+  padding: 10px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-load-more:hover {
+  border-color: #e50914;
+  background-color: #e50914;
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #aaa;
+  margin: 20px;
+}
+
+/* =========================================================
+   7. ĐÁP ỨNG TRÌNH DUYỆT ĐA MÀN HÌNH (RESPONSIVE CO GIÃN)
+   ========================================================= */
+@media (max-width: 850px) {
+  .movie-detail-body {
+    flex-direction: column; /* Xếp dọc poster và vùng chữ thông tin */
+    align-items: center;
+  }
+  .poster-side {
+    margin-bottom: 10px;
+  }
+  .detail-title,
+  .detail-origin-title,
+  .detail-tags {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .filters-header-group {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .country-filter-wrapper,
+  .btn-history {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .btn-theme-toggle {
+    align-self: center; /* Đặt nút theme ở giữa */
+  }
+  .movie-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(140px, 1fr)
+    ); /* Thu nhỏ nhẹ card phim */
+    gap: 15px;
+  }
+  .scroll-btn {
+    display: none !important; /* Thiết bị nhỏ dùng vuốt cảm ứng nên ẩn hẳn mũi tên */
+  }
+}
+
+/* =========================================================
+   8. ĐỊNH NGHĨA MÀU SẮC KHI CHUYỂN SANG NỀN SÁNG (LIGHT MODE)
+   ========================================================= */
+body.light-mode {
+  background-color: #f7f9fa;
+  color: #1a1a1a;
+}
+
+body.light-mode .country-filter-wrapper,
+body.light-mode .btn-theme-toggle,
+body.light-mode .btn-history,
+body.light-mode .category-item,
+body.light-mode .movie-card {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border-color: #e1e4e6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .btn-theme-toggle:hover,
+body.light-mode .btn-history:hover,
+body.light-mode .category-item:hover {
+  background-color: #f0f2f5;
+  border-color: #ccd0d4;
+}
+
+body.light-mode .country-filter-wrapper label {
+  color: #65676b;
+}
+
+body.light-mode .select-country {
+  color: #1a1a1a;
+}
+body.light-mode .select-country option {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+body.light-mode .movie-title {
+  color: #1a1a1a;
+}
+body.light-mode .movie-meta {
+  color: #65676b;
+}
+
+/* Thanh trượt và nút mũi tên nền sáng */
+body.light-mode .scroll-btn.prev {
+  background: linear-gradient(to right, #f7f9fa 60%, transparent);
+}
+body.light-mode .scroll-btn.next {
+  background: linear-gradient(to left, #f7f9fa 60%, transparent);
+}
+body.light-mode .scroll-btn {
+  color: #1a1a1a;
+}
+
+/* Giao diện cửa sổ Modal thông tin nền sáng */
+body.light-mode .modal-content {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+body.light-mode .detail-title {
+  color: #1a1a1a;
+}
+body.light-mode .detail-origin-title,
+body.light-mode .detail-content {
+  color: #4f5b66;
+}
+body.light-mode .info-meta-grid {
+  background-color: #f0f2f5;
+}
+body.light-mode .meta-item span {
+  color: #1a1a1a;
+}
+body.light-mode .content-heading,
+body.light-mode .episode-section h3 {
+  color: #1a1a1a;
+}
+body.light-mode .btn-episode {
+  background-color: #f0f2f5;
+  color: #1a1a1a;
+  border-color: #e1e4e6;
+}
+body.light-mode .btn-episode:hover {
+  background-color: #e4e6eb;
+}
+body.light-mode .btn-back {
+  background-color: #f0f2f5;
+  color: #1a1a1a;
+  border-color: #ccd0d4;
+}
+
+/* Tối ưu nút load_more ở nền sáng */
+body.light-mode .btn-load-more {
+  color: #1a1a1a; /* Chuyển chữ nút load sang màu đen */
+  border-color: #ccd0d4; /* Đổi màu viền nút sang màu xám sáng */
+  background-color: #ffffff; /* Cho nút có nền trắng nhẹ */
+}
+
+/* Giữ nguyên màu đỏ làm điểm nhấn thương hiệu cho cả 2 nền */
+body.light-mode .category-item.active,
+body.light-mode .btn-history.active,
+body.light-mode .btn-episode.active,
+body.light-mode .btn-back:hover,
+body.light-mode .btn-load-more:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.4);
+}
+/* --- CSS CHO KHUNG TÌM KIẾM PHIM --- */
+.search-box-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 20px;
+  padding: 4px 6px 4px 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.search-box-wrapper:focus-within {
+  border-color: #e50914; /* Đổi viền sang màu đỏ thương hiệu khi gõ */
+  background-color: #222222;
+}
+
+#search-input {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+  width: 180px;
+  transition: width 0.3s ease;
+}
+
+/* Hiệu ứng kéo dài thanh tìm kiếm khi focus chuột vào */
+#search-input:focus {
+  width: 240px;
+}
+
+#search-btn {
+  background: transparent;
+  border: none;
+  color: #808080;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+#search-btn:hover {
+  color: #ffffff;
+  background-color: #333333;
+}
+
+/* --- ĐỒNG BỘ SEARCH BOX Ở NỀN SÁNG (LIGHT MODE) --- */
+body.light-mode .search-box-wrapper {
+  background-color: #ffffff;
+  border-color: #e1e4e6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+body.light-mode .search-box-wrapper:focus-within {
+  background-color: #ffffff;
+  border-color: #e50914;
+}
+body.light-mode #search-input {
+  color: #1a1a1a;
+}
+body.light-mode #search-btn:hover {
+  color: #1a1a1a;
+  background-color: #f0f2f5;
+}
+
+/* Hỗ trợ Responsive co giãn màn hình nhỏ */
+@media (max-width: 768px) {
+  .search-box-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #search-input,
+  #search-input:focus {
+    width: 100%;
+  }
+}
+/* =========================================================
+   9. BOX POPUP TÌM KIẾM NHANH (AUTO-COMPLETE DROPDOWN)
+   ========================================================= */
+.search-dropdown-popup {
+  display: none; /* Mặc định ẩn, hiện bằng JS khi gõ chữ */
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-height: 400px;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  z-index: 100;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+/* Từng dòng phim gợi ý trong popup */
+.search-popup-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-popup-item:hover {
+  background-color: #262626;
+}
+
+.search-popup-poster {
+  width: 40px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #2a2a2a;
+}
+
+.search-popup-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-popup-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-popup-meta {
+  font-size: 0.75rem;
+  color: #808080;
+}
+
+/* Ẩn thanh cuộn của popup */
+.search-dropdown-popup::-webkit-scrollbar {
+  width: 6px;
+}
+.search-dropdown-popup::-webkit-scrollbar-thumb {
+  background-color: #333333;
+  border-radius: 3px;
+}
+
+/* --- ĐỒNG BỘ POPUP Ở GIAO DIỆN NỀN SÁNG (LIGHT MODE) --- */
+body.light-mode .search-dropdown-popup {
+  background-color: #ffffff;
+  border-color: #e1e4e6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+body.light-mode .search-popup-item:hover {
+  background-color: #f0f2f5;
+}
+body.light-mode .search-popup-title {
+  color: #1a1a1a;
+}
+body.light-mode .search-popup-meta {
+  color: #65676b;
+}
+/* Ẩn con trỏ chuột khi đang phóng to nếu không di chuột */
+#player-container.app-fullscreen {
+  cursor: none;
+}

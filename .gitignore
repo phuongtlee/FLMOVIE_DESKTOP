@@ -1,0 +1,13 @@
+# Ký sinh rác của Node.js (Không được đẩy lên Git)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Thư mục chứa file cài đặt sau khi build (Không được đẩy lên Git)
+dist/
+
+# File cấu hình cá nhân hoặc log hệ thống
+.DS_Store
+thumbs.db
+.env
